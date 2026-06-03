@@ -1,0 +1,337 @@
+% ============================================================
+% International Academy of Astronautics (IAA) Manuscript Template
+% ============================================================
+% Purpose:
+% This LaTeX document serves as a template for authors preparing manuscripts 
+% for submission to IAA conferences or symposiums. The template ensures consistency 
+% in formatting, including author details, affiliations, section styles, equations, 
+% figures, tables, and citations. 
+% It is compatible with MiKTeX-pdfTeX 4.19 (MiKTeX 24.4) or later.
+
+% Key Features:
+% - Automatic formatting of authors and affiliations.
+% - Predefined section, subsection, and paragraph styles.
+% - Consistent handling of figure and table captions.
+% - Left-aligned equations and professional layout.
+% - Minimal setup for users: all styles are handled via the 'IAAConference.sty' file.
+
+% How to Use:
+% 1. Replace placeholder content in the body of the document with your paper's content.
+% 2. Use provided commands to define authors, affiliations, sections, and captions.
+% 3. Follow IAA guidelines for manuscript length, structure, and format.
+
+% Preparation Date:
+% This template was prepared on December 31, 2024.
+% ============================================================
+
+% ============================
+% Document Class Declaration
+% ============================
+% The document class defines the format of the document. 
+% - 'a4paper': Sets the paper size to A4.
+% - '10pt': Sets the default font size to 10 points.
+% - 'fleqn': Ensures all equations are left-aligned.
+\documentclass[a4paper, 10pt, fleqn]{article}
+
+% ============================
+% Style File Inclusion
+% ============================
+% This file uses a custom style file named 'IAAConference.sty'.
+% The style file contains pre-defined configurations for headers, footers, spacing, 
+% author details, affiliation details, section formatting, and other document settings.
+% By including the style file here, we keep the main document clean and focused 
+% on content, while the formatting and style rules are hidden in the style file.
+% Required Packages
+\usepackage[a4paper, margin=1in]{geometry} % Margins
+\usepackage{graphicx} % For figures
+\usepackage{fancyhdr} % For headers and footers
+\usepackage{titlesec} % For section formatting
+\usepackage{setspace} % For spacing
+\usepackage{amsmath, amssymb} % For math
+\usepackage{enumitem} % For custom lists
+\usepackage{hyperref} % For hyperlinks
+\usepackage{totpages}
+\usepackage{caption} % Required for caption formatting
+\usepackage{float}   % For figure placement
+\usepackage{booktabs} % For tables
+\usepackage{algorithm} % For algorithm environment
+\usepackage{algpseudocode} % For pseudocode commands
+\usepackage{IAAConference} % Load the IAAConference style last
+% ============================
+% Purpose of This Template
+% ============================
+% This LaTeX template is designed for authors preparing manuscripts for the 
+% International Academy of Astronautics (IAA) conferences or symposiums. 
+% It includes predefined settings and commands to ensure consistency in formatting, 
+% such as:
+% - Automatic handling of authors and affiliations.
+% - Standardized header and footer layout.
+% - Proper caption styles for figures and tables.
+% - Left-aligned equations and structured section headings.
+
+% ============================
+% Begin Document
+% ============================
+\begin{document}
+	% Custom Author and Affiliation Commands
+	% The commands below are used to simplify entering author names and their affiliations.
+	
+	% Command to format an author's name and affiliation details.
+	% #1: Full name of the author
+	% #2: Affiliation number (matches the corresponding entry in \customaffiliation)
+	% #3: Corresponding author status (1 = corresponding author, 0 = non-corresponding author)
+	% Example: \customauthor{John Doe}{1}{1} will display "John Doe¹*"
+	% where "¹" refers to the affiliation number, and "*" indicates that the author is the corresponding author.
+	\newcommand{\customauthor}[3]{\textbf{#1}\textsuperscript{#2}\ifnum#3=1\textsuperscript{*}\fi}
+	
+	% Command to define an affiliation.
+	% #1: Affiliation number (used to match with \customauthor)
+	% #2: Full affiliation text (department, institution, address, etc.)
+	% Example: \customaffiliation{1}{Department of Physics, XYZ University, Some City, Some Country}
+	% This defines the affiliation corresponding to "1" in \customauthor.
+	\newcommand{\customaffiliation}[2]{\textsuperscript{#1}\textit{#2}}
+	
+	% Author Details
+	% This command lists all authors. Use the \customauthor command for each author.
+	% Update the author names, their affiliation numbers, and corresponding author status.
+	% Each author's details should be separated by a comma (,) in this command.
+	\newcommand{\authorslist}{
+		\customauthor{Eva Y.-W. Chang}{1}{1}, % Eva is the corresponding author, affiliated with #1
+		\customauthor{Rock J.-S. Chern}{2}{0}, % Rock is a non-corresponding author, affiliated with #2
+		\customauthor{XXXXXX}{3}{0}           % Replace XXXXXX with another author's name, affiliated with #3
+	}
+	
+	% Affiliation Details
+	% This command lists all affiliations. Use the \customaffiliation command for each unique affiliation.
+	% Ensure that the affiliation number matches the one used in \customauthor.
+	\newcommand{\affiliationslist}{
+		\customaffiliation{1}{Department of Business Administration, Minghsin University of Science and Technology\\No. 1 Xinxing Rd., Xinfeng Village, Hsinchu County, Taiwan 30401}\\
+		\customaffiliation{2}{Department of Mechanical Engineering, Lassonde School of Engineering, York University\\4700 Keele St., Toronto, ON, Canada M3J 1P3}\\
+		\customaffiliation{3}{xxxxxxxxxxxxxxxxxxxxxxx} % Replace with the full affiliation for author #3
+	}
+	
+	% Main Content
+	\begin{center}
+		% Replace the placeholder below with the official paper number provided by the organizing committee.
+		\textbf{Paper number authorized by the organization committee}\\[1.5em]
+		
+		% Replace the title placeholder below with your manuscript title.
+		% The title should be concise and less than 20 words.
+		\textbf{\large Manuscript Template and Style Guide (Title of Your Paper $<$ 20 Words)}\\[1.5em]
+		
+		% The \authorslist command automatically displays all the authors in the specified format.
+		% You only need to edit the \authorslist command above to update the names.
+		\authorslist\\[0em]
+		
+		% The \affiliationslist command automatically displays all affiliations below the author names.
+		% You only need to edit the \affiliationslist command above to update the affiliations.
+		\affiliationslist\\[0em]
+		
+		% This line automatically adds a note to indicate the corresponding author.
+		% Ensure the correct corresponding author is marked in the \authorslist command above.
+		\textit{* Corresponding Author}\\[2em]
+	\end{center}
+		
+	
+	% Abstract Section
+	\renewenvironment{abstract}{
+		\begin{center}
+			\textbf{Abstract}
+		\end{center}
+		\noindent\begin{spacing}{1}
+		}{
+		\end{spacing}\vspace{1em}
+	}
+	\begin{abstract}
+		A concise and factual abstract (written in third person and in one paragraph) of no more than \textbf{400 words} is required. The abstract should state briefly the purpose of the research, the principal results and major conclusions. An abstract must be stand alone and complete in itself with no references to the main body of the manuscript. References should be avoided, but if essential, then cite the author(s) and year(s). Also, non-standard or uncommon abbreviations should be avoided, but if essential they must be defined at their first mention in the abstract itself. Readers should not have to read the full text to understand the abstract. The abstract can be an updated version of the one submitted at the call-for-abstracts, but its contents must not differ substantially.
+	\end{abstract}
+	
+	% Keywords
+	\noindent \textbf{Keywords:} (maximum 6 keywords)
+	
+	
+	% Nomenclature Section
+	\section*{Nomenclature}
+	This section is not numbered. A nomenclature section could be provided when there are mathematical symbols in your paper. Superscripts and subscripts must be listed separately. Nomenclature should be list in in an alphabetic order, English first followed by Greek letters. Their definitions should not appear again in the text. 
+	\vspace{-.4em} % Reduce vertical space
+	\begin{flushleft}
+		\begin{tabbing}
+			% Format: symbol = description
+			\hspace{1cm} \= \hspace{1cm} \= \kill % Tab stops
+			$A$ \> = \> area of cross-section \\
+			$C_d$ \> = \> drag coefficient \\
+			$dt$ \> = \> time step \\
+			$F_x$ \> = \> $X$ component of the resultant pressure force acting on the vehicle \\
+			$i$ \> = \> waypoint index \\
+			$\theta$ \> = \> rotation angle \\
+		\end{tabbing}
+	\end{flushleft}
+	% Acronyms/Abbreviations Section
+	\section*{Acronyms/Abbreviations}
+	This section is not numbered. Define acronyms and abbreviations that are not standard in this section. Such acronyms and abbreviations that are unavoidable in the abstract must be defined at their first mention there. Ensure consistency of abbreviations throughout the article. Always use the full title followed by the acronym (abbreviation) to be used, e.g., reusable suborbital launch vehicle (RSLV), International Space Station (ISS). List acronyms and abbreviations in alphabetical order.
+	
+	% Introduction Section
+	\section{Introduction}
+	This document serves as the paper preparation template for the IAA Conference. It is compatible with MiKTeX-pdfTeX 4.19 (MiKTeX 24.4) or later. To check your LaTeX version, run the command \texttt{latex --version} in your terminal. If you are not using LaTeX, you may use this document as a set of instructions.
+	
+	The Introduction Section is to state the objectives of the work, provide an adequate background including a brief literature survey, major differences from the others, and sectional organization of this paper. Avoid a too detailed and lengthy literature survey and a summary of the results. Citations of the references must appear as~\cite{ref1},~\cite{ref2},~\cite{ref3}, etc. in the sequence of their appearances.
+	
+	Divide your paper into clearly defined and numbered sections with section headings. Section headings are in \textbf{bold} and placed flush on the \textit{left hand} margin of the column. Number each section consecutively 1., 2., \dots. Subsections should be numbered \textit{1.1} (then \textit{1.1.1, 1.1.2,} \dots), \textit{1.2}, etc. Use this numbering also for internal cross-referencing: do not just say “refer to the text”. Any subsection may be given a brief heading. Each heading should appear on its own separate line. Add a blank line before the section headings.
+	
+	\subsection{Subsection headings}
+	Subsection headings are in \textit{italics} and placed flush on the \textit{left hand} margin of the column.
+	
+	
+	\subsubsection{Sub-subsection headings}
+	Sub-subsection headings are in \textit{italics} and placed flush on the left-hand margin of the column.
+	
+	Papers should be written in English. Both American and British English are acceptable, but consistency in usage must be maintained. Writing in the first person, either singular or plural, and using the active voice is acceptable. If English is not your first language, consider asking a native English-speaking colleague or professional English writer to proofread your paper.
+	
+	% Material and Methods
+	\section{Material and Methods}
+	Provide sufficient detail to allow the work to be reproduced. Methods already published should be indicated by a reference: only relevant modifications should be described.
+	
+	\section{Theory and calculation}
+	A Theory section should extend, not repeat, the background to the article already dealt with in the Introduction and lay the foundation for further work. In contrast, a Calculation section represents a practical development from a theoretical basis.
+	\subsection{Math formulae and equation numbers}
+	Present simple formulae in line with normal text where possible and use a solidus (\texttt{/}) for small fractional terms, e.g., $X/Y$, instead of a horizontal line. Variables should generally be written in italics, and powers of \textit{e} are preferably expressed as $\exp$. Equations that need to be displayed separately from the text should be numbered consecutively, especially if they are explicitly referenced in the text.
+	The inline \LaTeX\ math environment \texttt{\$...\$} can be used to create inline math.
+	
+	Number consecutively any equations that have to be displayed separately from the text (if referred to explicitly in the text). The numbers identifying the equations should be placed in parentheses to the right of the equation. Equations should be created with a 10-point font. Vector and matrix variables should use bold-italic formatting instead of an overhead arrow. For example:
+	
+	\begin{equation}\label{eq1}
+		\mathbf{F}_g = -G \frac{m \times m_E}{R_E^2} \hat{\mathbf{i}}_r = m \mathbf{g}_{ta}
+	\end{equation}
+	
+	Be sure that the symbols in your equation are defined before the equation appears, or immediately following. In the text, refer to equations as ``Eq.~\eqref{eq1},'' not ``(1)'' or ``equation (1),'' except at the beginning of a sentence where ``Equation \eqref{eq1} is\ldots'' should be used. When referencing multiple equations, use the abbreviation ``Eqs.''.
+
+	\subsection{Figure numbers}
+	Figures should be centered without borders or outlines. Ensure that each figure/illustration has a title. All figures/illustrations must be numbered and cited (see Fig. 1) in the text consecutively. Place figures/ illustrations as close as possible to the first references to them in the manuscript. Restrict them to single-column width (8.8cm or 3.5”) unless this would make them illegible (then extend these figures/illustrations across two columns or place them to the end of your paper). Ensure a minimum resolution of 500 dpi of figure/illustration.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.3\linewidth]{Picture1}
+		\caption{SpaceShipTwo carried under White Knight Two.}
+		\label{fig:picture1}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\linewidth]{Picture2}
+		\caption{Magnetization as a function of applied fields.}
+		\label{fig:picture2}
+	\end{figure}
+	
+	To ensure clarity, use words rather than symbols to label figure axes. For example, label the quantity as “Magnetization” or “Magnetization M” instead of “M.” Units should be included in parentheses; for example, write “Magnetization (A/m)” or “Magnetization (A m-1),” rather than labelling axes solely with units like “A/m.” Avoid using a ratio of quantities and units; for example, write “Temperature (K)” rather than “Temperature/K.”
+	When using multipliers, ensure they are not ambiguous. For example, write “Magnetization (kA/m)” or “Magnetization (103 A/m)” instead of “Magnetization (A/m) × 1000,” which could confuse the reader about whether the top axis label means 16000 A/m or 0.016 A/m in Fig.~\ref{fig:picture1} Figure labels must be legible, with text size no less than 8 points.
+	
+	\subsection{Tables}
+	Tables can be placed either next to the relevant text in the article, or on separate page(s) at the end. Number and cite (as shown in Table~\ref{tab:planet_data}) tables consecutively in accordance with their appearance in the text. Place the table title above and any remarks below the table body.
+	
+	\begin{table}[h!]
+		\centering
+		\caption{Major data of the orbits of Venus, Earth, Mars and Jupiter}
+		\label{tab:planet_data}
+		\begin{tabular}{lcccc}
+			\toprule
+			& Venus & Earth & Mars & Jupiter \\
+			\midrule
+			$M/M_E$ & 0.82 & 1 & 0.11 & 317.89 \\
+			$e$ & 0.007 & 0.017 & 0.093 & 0.048 \\
+			$R$ (AU\textsuperscript{*}) & 0.7233 & 1 & 1.524 & 5.203 \\
+			$i$ (deg) & 3.40 & 0 & 1.85 & 1.30 \\
+			$T$ (years) & 0.62 & 1 & 1.88 & 11.86 \\
+			\bottomrule
+		\vspace{0.0em} % Slight space between the table and footnote
+		\textsuperscript{*}AU = Astronomical Unit
+		\end{tabular}
+%		\begin{flushleft} \textsuperscript{*}AU = Astronomical Unit \end{flushleft} 
+	\end{table}
+		
+	Tables with a moderate amount of information should be positioned within one column. Tables, figures or pictures with large amounts of information or size may extend across two columns.
+	
+	\subsection{Algorithms}
+	Algorithms should be numbered with a short title and separated from the text by rules above the title and below the final line. Here is the sample.
+	
+	\renewcommand{\algorithmicrequire}{\textbf{TRAIN}} % Rename "Require" to "TRAIN"
+	\renewcommand{\algorithmicensure}{\textbf{PREDICT}} % Rename "Ensure" to "PREDICT"	
+	\renewcommand{\algorithmicrequire}{\textbf{TRAIN}} % Rename "Require" to "TRAIN"
+	\renewcommand{\algorithmicensure}{\textbf{PREDICT}} % Rename "Ensure" to "PREDICT"
+	
+	\begin{center} % Center the entire minipage
+		\begin{minipage}{0.5\linewidth} % Set the width of the minipage to 50% of the page width
+			\begin{algorithm}[H] % Algorithm block within the minipage
+				\vspace{0.5em} % Space between the top rule and the title
+				\renewcommand{\thealgorithm}{1} % Algorithm number
+				\caption{\textbf{Weighted Tanimoto ELM.}} % Title
+				\label{alg:tanimoto_elm}
+				\begin{algorithmic}[1]
+					\Require (XT)
+					\State Select randomly $W \subseteq X$
+					\State $N_t \gets \lvert i : t_i = t \rvert$ for $t = -1, +1$
+					\State $B_i \gets \sqrt{\text{MAX}(N-1, N_t)/N_t}$ for $i = 1, \ldots, N$
+					\State $\hat{H} \gets B \cdot (X^TW)/(\mu X^W - X^TW)$
+					\State $\beta \gets \left(I/C + \hat{H}^T \hat{H}\right)^{-1} \left(\hat{H}^T \cdot B \cdot T\right)$
+					\State \textbf{return} $W$, $\beta$
+					\Ensure (X)
+					\State $\mathbf{H} \gets (X^T W)/(\mu X^W - X^T W)$
+					\State \textbf{return} $\text{SIGN}(\mathbf{H} \beta)$
+				\end{algorithmic}
+				\vspace{0.5em} % Space between the algorithm and the bottom rule
+			\end{algorithm}
+		\end{minipage}
+	\end{center}
+	\subsection{Units}
+	Follow internationally accepted conventions by using the International System of Units (SI). When mentioning other units, always provide their SI equivalent first, followed by the alternate units in parentheses, for example, 2.54 cm (1”).
+	
+	\subsection{Page Numbers}
+	Indicate page number at the bottom of each page.
+	
+	\section{Results}
+	Results should be clear and concise.
+	
+	% Discussion Section
+	\section{Discussion}
+	This should explore the significance of the results of the work, not repeat them.
+	
+	% Conclusions Section
+	\section{Conclusions}
+	The main conclusions of the study may be presented in a short Conclusions section, which may stand alone or form a subsection of a Discussion or Results and Discussion section.
+	
+	% Acknowledgements Section
+	\section*{Acknowledgements}
+	Use this section to recognize individuals who contributed to the research, such as by providing language support, writing assistance, or proofreading.
+	
+	% Appendix
+	\appendix
+	\section*{Appendix A: Title A}\label{AppendixA}
+	\renewcommand{\theequation}{A.\arabic{equation}} % Equations numbered as A.1, A.2, etc.
+	\setcounter{equation}{0} % Reset equation counter for this appendix
+	\renewcommand{\thetable}{A.\arabic{table}} % Tables numbered as A.1, A.2, etc.
+	\setcounter{table}{0} % Reset table counter for this appendix
+	\renewcommand{\thefigure}{A.\arabic{figure}} % Figures numbered as A.1, A.2, etc.
+	\setcounter{figure}{0} % Reset figure counter for this appendix
+	This section is not numbered. 
+	Number formulae, equations, tables, and figures in each appendix separately, using the corresponding appendix label. For example, equations should be numbered as Eq. (A.1), Eq. (A.2), and tables and figures should be labelled as Table A.1, Fig. A.1
+	\section*{Appendix B: Title B}\label{AppendixB}
+	\renewcommand{\theequation}{B.\arabic{equation}} % Equations numbered as B.1, B.2, etc.
+	\setcounter{equation}{0} % Reset equation counter for this appendix
+	\renewcommand{\thetable}{B.\arabic{table}} % Tables numbered as A.1, A.2, etc.
+	\setcounter{table}{0} % Reset table counter for this appendix
+	\renewcommand{\thefigure}{B.\arabic{figure}} % Figures numbered as A.1, A.2, etc.
+	\setcounter{figure}{0} % Reset figure counter for this appendix
+	When there is more than one appendix, they should be labelled A, B, and so on. Equations, tables and figures should be numbered as Eq. (B.1), Table B.1, Fig. B.1, and so forth.
+	
+	
+	% References
+	
+	\begin{thebibliography}{99}
+                   
+		\bibitem{ref1} J. van der Geer, J.A.J. Hanraads, R.A. Lupton, The art of writing a scientific article, Journal of Science Communication, 163 (2010) 51–59.\\ DOI: 10.2514/3.13046
+		\bibitem{ref2} E.S. Blank, D. Penton, Shape of fragments cloud by a space debris impact, Journal of Spacecraft, published online 10 Jun. 2020.\\	DOI: 10.2514/1.C033040
+		\bibitem{ref3} Y.-W. Chang, J.-S. Chern, Ups and Downs of Space Tourism Development in 60 Years from Moon Register to SpaceShipTwo Crash, IAC-15-E4.2.8, 66th International Astronautical Congress, Jerusalem, Israel, 12 – 16 October 2015.
+		\bibitem{ref4} W. Strunk Jr., E.B. White, The Elements of Style, fourth ed., Longman, New York, 2000.
+		\bibitem{ref5} E. Mack, \emph{Could Virgin Galactic’s Spaceport America be put up for sale?}, 23 February 2015, 
+		\href{http://www.gizmag.com/spaceport-america-hits-nags/36200/}{http://www.gizmag.com/spaceport-america-hits-nags/36200/}, (Accessed on 1 January 2025).
+				
+	\end{thebibliography}
+	
+\end{document}

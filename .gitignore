@@ -1,30 +1,55 @@
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyd
 
+# Virtual environments
 .venv/
 venv/
 env/
 
-figures/
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.tif
-*.tiff
-*.svg
-*.pdf
+# Local/editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-*.md
-*.doc
-*.docx
+# Environment and secrets
+.env
+.env.*
 
+# Test/type/lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build/package outputs
+build/
+dist/
+*.egg-info/
+
+# LaTeX generated files
 *.aux
-*.log
-*.out
-*.synctex.gz
+*.bbl
+*.bcf
+*.blg
 *.fdb_latexmk
 *.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
 
-IAA/
+# Generated reports/animations and heavy rendered outputs
+figures/
+*.gif
+*.mp4
+*.avi
+*.mov
+
+# Rendered PDFs are generated from source unless explicitly force-added.
+*.pdf

@@ -1,0 +1,72 @@
+\ProvidesPackage{IAA Conference Template}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{Paper \# authorized}
+\fancyfoot[R]{Page \thepage\ of \getpagerefnumber{TotPages}}
+\fancyhead[C]{\footnotesize{IAA Conference or Symposium Title, City, Country, Date Month Year.\\
+    Copyright declaration (e.g., \textcopyright\ 2024 by the International Academy of Astronautics (IAA). All rights reserved.)}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Command to format author names
+\newcommand{\authorsinline}[1]{%
+    \textbf{#1}\\[1em]
+}
+
+% Command to format affiliations
+\newcommand{\affiliation}[2]{%
+    \textsuperscript{#1}\textit{#2}\\[0.5em]
+}
+
+% Helper for author list
+\newcommand{\authorname}[3]{%
+    \ifnum#3=1%
+    #1\textsuperscript{#2*}%
+    \else%
+    #1\textsuperscript{#2}%
+    \fi%
+}
+
+% Adjust spacing after section titles
+\titleformat{\section}{\bfseries\normalsize}{\thesection.}{0.5em}{} % Bold and large for sections
+\titlespacing*{\section}{0pt}{1em}{0em} % Increased spacing above to 1em and added 0em below
+
+\titleformat{\subsection}{\itshape\normalsize}{\thesubsection.}{0.5em}{} % Italic and large for subsections
+\titlespacing*{\subsection}{0pt}{0.75em}{0em} % Increased spacing above to 0.75em and below to 0em
+
+\titleformat{\subsubsection}{\itshape\normalsize}{\thesubsubsection.}{0.5em}{} % Italic and normal size for subsubsections
+\titlespacing*{\subsubsection}{0pt}{0.75em}{0em} % Increased spacing above to 0.75em and below to 0em
+
+% Set paragraph style
+\setlength{\parindent}{0.2in} % First line indent of 0.2 inches
+\setlength{\parskip}{0pt} % No extra space between paragraphs
+
+% Ensure sections respect paragraph indentation
+\setlength{\parskip}{0pt} % Consistent with paragraph spacing
+\makeatletter
+\renewcommand{\@afterindentfalse}{\setlength{\parindent}{0.2in}}
+\makeatother
+
+% Set single line spacing
+\singlespacing
+
+% Globally enforce left alignment for equations
+\makeatletter
+\setlength{\@mathmargin}{0pt} % Remove any default math indentation
+\makeatother
+
+% Customize caption for figures
+\captionsetup[figure]{
+    labelsep=period, % Use a period after "Fig. #"
+    name=Fig. % Replace "Figure" with "Fig."
+}
+
+% Customize table captions
+\captionsetup[table]{
+    labelsep=period,  % Use a period after "Table #"
+    textfont=normal,  % Keep the caption text normal (not italic)
+    name=Table,       % Use "Table" as the label
+    skip=0pt          % Adjust vertical space below the caption (default is ~10pt)
+}
